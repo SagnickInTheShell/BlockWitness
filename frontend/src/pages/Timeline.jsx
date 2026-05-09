@@ -6,16 +6,18 @@ import Badge from "../components/Badge";
 export default function Timeline() {
   const [blocks, setBlocks] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => { load(); }, []);
 
   async function load() {
     setLoading(true);
+    setError("");
     try {
       const res = await getTimeline();
       setBlocks(res);
     } catch (err) {
-      alert("Failed to load timeline: " + err.message);
+      setError("Failed to load timeline: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -31,6 +33,12 @@ export default function Timeline() {
           Complete chronological history of all blocks and transactions
         </p>
       </div>
+
+      {error && (
+        <div className="p-4 bg-danger-50 border border-danger-300 rounded-lg">
+          <p className="text-danger-700 text-sm">{error}</p>
+        </div>
+      )}
 
       {loading ? (
         <div className="flex items-center justify-center py-20">

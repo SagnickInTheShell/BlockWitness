@@ -9,15 +9,20 @@ export default function Search() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSearch() {
-    if (!query) return setResults([]);
+    if (!query.trim()) {
+      setError("Please enter a search keyword");
+      return;
+    }
     setLoading(true);
+    setError("");
     try {
       const res = await searchReports(query);
       setResults(res || []);
     } catch (err) {
-      alert("Search failed: " + err.message);
+      setError("Search failed: " + err.message);
       setResults([]);
     } finally {
       setLoading(false);
@@ -40,7 +45,10 @@ export default function Search() {
           <Input
             placeholder="Search by title, uploader, tx_id, block..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setError("");
+            }}
             onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
             className="flex-1"
             icon={
@@ -53,6 +61,7 @@ export default function Search() {
             onClick={handleSearch}
             variant="primary"
             loading={loading}
+            disabled={loading}
             icon={
               !loading && (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,6 +73,11 @@ export default function Search() {
             Search
           </Button>
         </div>
+        {error && (
+          <div className="mt-4 p-4 bg-danger-50 border border-danger-300 rounded-lg">
+            <p className="text-danger-700 text-sm">{error}</p>
+          </div>
+        )}
       </GlassCard>
 
       {query && results.length === 0 && !loading && (

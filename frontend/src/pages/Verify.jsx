@@ -9,11 +9,16 @@ export default function Verify() {
   const [file, setFile] = useState(null);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function submit(e) {
     e.preventDefault();
-    if (!file) return;
+    if (!file) {
+      setError("Please select a file to verify");
+      return;
+    }
     setLoading(true);
+    setError("");
     const fd = new FormData();
     fd.append("file", file);
     try {
@@ -21,7 +26,7 @@ export default function Verify() {
       setResult(r);
       setFile(null);
     } catch (err) {
-      alert("Verify failed: " + err.message);
+      setError("Verification failed: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -30,6 +35,7 @@ export default function Verify() {
   const onFileChange = (e) => {
     const selectedFile = e.target.files?.[0];
     setFile(selectedFile || null);
+    setError("");
   };
 
   const isVerified = result?.found;
@@ -59,7 +65,7 @@ export default function Verify() {
             size="lg"
             className="w-full"
             loading={loading}
-            disabled={!file}
+            disabled={!file || loading}
             icon={
               !loading && (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,6 +76,12 @@ export default function Verify() {
           >
             {loading ? "Verifying..." : "Verify File"}
           </Button>
+
+          {error && (
+            <div className="p-4 bg-danger-50 border border-danger-300 rounded-lg">
+              <p className="text-danger-700 text-sm">{error}</p>
+            </div>
+          )}
         </form>
       </GlassCard>
 

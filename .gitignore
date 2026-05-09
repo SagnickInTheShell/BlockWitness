@@ -1,13 +1,116 @@
-# Python
+# ==================
+# Python & Backend
+# ==================
 backend/venv/
+backend/env/
+backend/.venv/
 backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/.Python
+backend/build/
+backend/develop-eggs/
+backend/dist/
+backend/downloads/
+backend/eggs/
+backend/.eggs/
+backend/lib/
+backend/lib64/
+backend/parts/
+backend/sdist/
+backend/var/
+backend/wheels/
+backend/*.egg-info/
+backend/.installed.cfg
+backend/*.egg
+backend/MANIFEST
 backend/uploads/
+backend/certificates/
 backend/*.db
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
 
-# Node
+# ==================
+# Node & Frontend
+# ==================
 frontend/node_modules/
 frontend/dist/
+frontend/build/
+frontend/.cache/
+frontend/.env.local
+frontend/.env.*.local
+frontend/.pnp
+frontend/.pnp.js
 
-# OS junk
+# ==================
+# IDE & Editor
+# ==================
+.vscode/
+.idea/
+.sublime-project
+.sublime-workspace
+*.swp
+*.swo
+*~
 .DS_Store
 Thumbs.db
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# ==================
+# Environment
+# ==================
+.env
+.env.local
+.env.*.local
+.env.production
+
+# ==================
+# Keys & Secrets
+# ==================
+backend/keys/
+*.pem
+*.key
+secrets/
+
+# ==================
+# Logs
+# ==================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==================
+# Temporary Files
+# ==================
+*.tmp
+*.temp
+.tmp/
+temp/
+
+# ==================
+# OS Specific
+# ==================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ==================
+# IDE Output
+# ==================
+.venv
+venv
+ENV/
+env/

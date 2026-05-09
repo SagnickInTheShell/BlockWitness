@@ -23,7 +23,19 @@ export default function Login() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        
+        // Validate fields
+        if (!formData.email.trim()) {
+            setError('Please enter your email address');
+            return;
+        }
+        if (!formData.password) {
+            setError('Please enter your password');
+            return;
+        }
+        
         setLoading(true);
+        setError('');
         // TODO: Implement actual login logic here
         console.log('Login attempt:', formData);
 

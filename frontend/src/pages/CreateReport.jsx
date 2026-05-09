@@ -13,14 +13,32 @@ export default function CreateReport() {
   const [files, setFiles] = useState([]);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   function onFiles(e) {
     setFiles(Array.from(e.target.files));
+    setError("");
   }
 
   async function submit(e) {
     e.preventDefault();
+    
+    // Validation
+    if (!title.trim()) {
+      setError("Please enter a report title");
+      return;
+    }
+    if (!desc.trim()) {
+      setError("Please enter a description");
+      return;
+    }
+    if (files.length === 0) {
+      setError("Please upload at least one file");
+      return;
+    }
+    
     setLoading(true);
+    setError("");
     const fd = new FormData();
     fd.append("title", title);
     fd.append("description", desc);
@@ -33,7 +51,7 @@ export default function CreateReport() {
       setDesc("");
       setFiles([]);
     } catch (err) {
-      alert("Upload failed: " + err.message);
+      setError("Upload failed: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -100,6 +118,7 @@ export default function CreateReport() {
               variant="primary"
               size="lg"
               loading={loading}
+              disabled={loading}
               className="flex-1"
               icon={
                 !loading && (
@@ -120,11 +139,19 @@ export default function CreateReport() {
                 setDesc("");
                 setFiles([]);
                 setResult(null);
+                setError("");
               }}
+              disabled={loading}
             >
               Clear
             </Button>
           </div>
+
+          {error && (
+            <div className="p-4 bg-danger-50 border border-danger-300 rounded-lg">
+              <p className="text-danger-700 text-sm font-medium">{error}</p>
+            </div>
+          )}
         </form>
       </GlassCard>
 

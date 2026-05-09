@@ -1,24 +1,28 @@
 # 🔗 BlockWitness
 
-**BlockWitness** is a full-stack blockchain-inspired web application that enables **tamper-proof file verification** using cryptographic hashing, Merkle trees, and immutable block chaining.
+> **Tamper-Proof Evidence Recorder** — A blockchain-inspired file verification system for secure, immutable evidence management.
 
-Users can upload files, generate verifiable blockchain records, explore blocks and proofs, and download **PDF verification certificates with QR codes** — all backed by **Supabase (PostgreSQL)**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-BlockWitness-blue.svg)]()
 
 ---
 
-## 📌 Table of Contents
+## 📋 Table of Contents
 
-* [Overview](#-overview)
-* [Key Features](#-key-features)
-* [Tech Stack](#-tech-stack)
-* [Project Structure](#-project-structure)
-* [How It Works](#-how-it-works)
-* [Prerequisites](#-prerequisites)
-* [Local Setup](#-local-setup)
-* [Environment Variables](#-environment-variables)
-* [Running the Application](#-running-the-application)
-* [Deployment](#-deployment)
-* [License](#-license)
+- [Overview](#-overview)
+- [Problem Statement](#-problem-statement)
+- [Key Features](#-key-features)
+- [Tech Stack](#-tech-stack)
+- [Architecture](#-architecture)
+- [Installation](#-installation)
+- [Configuration](#-configuration)
+- [Running the Application](#-running-the-application)
+- [API Documentation](#-api-documentation)
+- [Usage Guide](#-usage-guide)
+- [Deployment](#-deployment)
+- [Future Improvements](#-future-improvements)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 

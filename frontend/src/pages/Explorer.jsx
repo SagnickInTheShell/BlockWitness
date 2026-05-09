@@ -15,16 +15,18 @@ export default function Explorer() {
   const [showMerkle, setShowMerkle] = useState(false);
   const [chainStatus, setChainStatus] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => { loadBlocks(); }, []);
 
   async function loadBlocks() {
     setLoading(true);
+    setError("");
     try {
       const data = await explorer();
       setBlocks(data);
     } catch (err) {
-      alert("Failed to load blocks: " + err.message);
+      setError("Failed to load blocks: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -38,7 +40,7 @@ export default function Explorer() {
       setProofData(null);
       setShowMerkle(false);
     } catch (err) {
-      alert("Failed to open block: " + err.message);
+      setError("Failed to open block: " + err.message);
     }
   }
 
@@ -47,7 +49,7 @@ export default function Explorer() {
       const r = await getBlockQr(idx);
       setQrData(r);
     } catch (err) {
-      alert("Failed to fetch QR: " + err.message);
+      setError("Failed to fetch QR: " + err.message);
     }
   }
 
@@ -57,7 +59,7 @@ export default function Explorer() {
       setProofData(res);
       setShowMerkle(true);
     } catch (err) {
-      alert("Failed to fetch merkle proof: " + err.message);
+      setError("Failed to fetch merkle proof: " + err.message);
     }
   }
 
@@ -73,7 +75,7 @@ export default function Explorer() {
       a.remove();
       URL.revokeObjectURL(url);
     } catch (err) {
-      alert("Certificate download failed: " + err.message);
+      setError("Certificate download failed: " + err.message);
     }
   }
 
@@ -82,13 +84,10 @@ export default function Explorer() {
       const res = await verifyChain();
       setChainStatus(res);
       if (!res.ok) {
-        alert("Chain problems found; open console for details");
-        console.log(res.problems);
-      } else {
-        alert("Chain OK — no problems detected");
+        setError("Chain problems found: " + res.problems.join(", "));
       }
     } catch (err) {
-      alert("Chain verify failed: " + err.message);
+      setError("Chain verify failed: " + err.message);
     }
   }
 
@@ -111,6 +110,12 @@ export default function Explorer() {
           Verify Chain
         </Button>
       </div>
+
+      {error && (
+        <div className="p-4 bg-danger-50 border border-danger-300 rounded-lg">
+          <p className="text-danger-700 text-sm">{error}</p>
+        </div>
+      )}
 
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-4 space-y-3 max-h-[800px] overflow-y-auto pr-2">

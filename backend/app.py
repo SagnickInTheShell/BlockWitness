@@ -136,13 +136,14 @@ def home():
 
 @app.route("/api/report", methods=["POST"])
 def create_report():
+    """Create a new incident report with cryptographic hashing and blockchain storage."""
     try:
         title = request.form.get("title", "Untitled Report")
         description = request.form.get("description", "")
         uploader = request.form.get("uploader", "anonymous")
         files = request.files.getlist("files")
         if not files:
-            return jsonify({"error": "No files uploaded"}), 400
+            return jsonify({"error": "No files uploaded. Please select at least one file."}), 400
 
         report_id = f"RPT-{uuid.uuid4().hex[:12].upper()}"
         tx_id = f"TX-{uuid.uuid4().hex[:16].upper()}"
@@ -179,8 +180,9 @@ def create_report():
         }), 201
         
     except Exception as e:
-        print(f"Error creating report: {e}")
-        return jsonify({"error": str(e)}), 500
+        print(f"❌ Error creating report: {e}")
+        traceback.print_exc()
+        return jsonify({"error": "Failed to create report. Please try again."}), 500
 
 @app.route("/api/blocks", methods=["GET"])
 def explorer():
@@ -229,10 +231,11 @@ def get_block(idx):
 
 @app.route("/api/verify", methods=["POST"])
 def verify_file():
+    """Verify if a file exists in the blockchain by matching its hash."""
     try:
         file = request.files.get("file")
         if not file:
-            return jsonify({"error": "No file uploaded"}), 400
+            return jsonify({"error": "No file provided. Please upload a file to verify."}), 400
         os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)
         temp_path = os.path.join(Config.UPLOAD_FOLDER, f"temp_{uuid.uuid4().hex}")
         file.save(temp_path)
@@ -257,31 +260,38 @@ def verify_file():
                                 "merkle_root": block.merkle_root
                             }
                         })
-        return jsonify({"found": False})
+        return jsonify({"found": False, "message": "File not found in blockchain"})
         
     except Exception as e:
-        print(f"Error verifying file: {e}")
-        return jsonify({"error": str(e)}), 500
+        print(f"❌ Error verifying file: {e}")
+        traceback.print_exc()
+        return jsonify({"error": "Verification failed. Please try again."}), 500
 
 @app.route("/api/search", methods=["GET"])
 def search():
-    query = request.args.get("q", "").lower()
-    if not query:
-        return jsonify([])
-    with SessionLocal() as session:
-        results = []
-        for tx in session.query(Transaction).all():
-            block = session.query(Block).filter(Block.id == tx.block_id).first()
-            if any(query in str(field).lower() for field in [tx.title, tx.uploader, tx.report_id, str(block.idx)]):
-                results.append({
-                    "tx_id": tx.tx_id,
-                    "report_id": tx.report_id,
-                    "title": tx.title,
-                    "uploader": tx.uploader,
-                    "description": tx.description,
-                    "block_index": block.idx
-                })
-        return jsonify(results)
+    """Search reports by keywords across title, uploader, report_id, and block index."""
+    try:
+        query = request.args.get("q", "").lower()
+        if not query:
+            return jsonify([])
+        with SessionLocal() as session:
+            results = []
+            for tx in session.query(Transaction).all():
+                block = session.query(Block).filter(Block.id == tx.block_id).first()
+                if block and any(query in str(field).lower() for field in [tx.title, tx.uploader, tx.report_id, str(block.idx)]):
+                    results.append({
+                        "tx_id": tx.tx_id,
+                        "report_id": tx.report_id,
+                        "title": tx.title,
+                        "uploader": tx.uploader,
+                        "description": tx.description,
+                        "block_index": block.idx
+                    })
+            return jsonify(results)
+    except Exception as e:
+        print(f"❌ Error in search: {e}")
+        traceback.print_exc()
+        return jsonify({"error": "Search failed"}), 500
 
 @app.route("/api/chain/timeline", methods=["GET"])
 def timeline():
